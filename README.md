@@ -2,7 +2,7 @@
 
 Escrever um prompt longo cheio de rótulos (`Papel:`, `Contexto:`, `Regras:`) e proibições repetidas costuma produzir o efeito oposto ao esperado: o modelo ignora o meio do texto e inventa o que faltou. Se você reaproveita esse mesmo prompt do ChatGPT no Claude, em um agente de código ou no FLUX, metade das regras deixa de funcionar porque cada família lê sintaxe e ordem dos dados de um jeito próprio.
 
-A `criador-de-prompts` é uma **Agent Skill** em português do Brasil (padrão aberto `SKILL.md`) que cria, corrige e adapta prompts curtos, calibrados para o comportamento real de modelos de texto, agentes de código e geradores de imagem.
+A `criador-de-prompts-para-ia` é uma **Agent Skill** em português do Brasil (padrão aberto `SKILL.md`) que cria, corrige e adapta prompts curtos, calibrados para o comportamento real de modelos de texto, agentes de código e geradores de imagem.
 
 ## Por que funciona melhor que prompts genéricos
 
@@ -30,12 +30,12 @@ A `criador-de-prompts` é uma **Agent Skill** em português do Brasil (padrão a
 
 ## Quando não usar
 
-A skill não entra em conversa comum nem quando você pede a execução direta da tarefa (como redigir um e-mail ou corrigir um código). Para geração, animação de foto (I2V), edição ou extensão de vídeo com IA, use a `criador-de-prompts-de-video`.
+A skill não entra em conversa comum nem quando você pede a execução direta da tarefa (como redigir um e-mail ou corrigir um código). Para geração, animação de foto (I2V), edição ou extensão de vídeo com IA, use a `prompts-para-geradores-de-video`.
 
 ## Estrutura da skill
 
 ```text
-criador-de-prompts/
+criador-de-prompts-para-ia/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
@@ -62,14 +62,14 @@ criador-de-prompts/
 
 ## Instalação e uso
 
-Funciona apenas com texto, sem dependências externas. Baixe `criador-de-prompts.zip` na aba Releases e importe pela interface de skills, ou copie a pasta `criador-de-prompts/` para o diretório de skills do seu agente:
+Funciona apenas com texto, sem dependências externas. Baixe `criador-de-prompts-para-ia.zip` na aba Releases e importe pela interface de skills, ou copie a pasta `criador-de-prompts-para-ia/` para o diretório de skills do seu agente:
 
 - **Chats e apps com suporte a Agent Skills (upload do `.zip`):** Claude (Claude.ai), Gemini (web e Chrome), ChatGPT (planos com Skills) e Grok Build
-- **Claude Code:** `~/.claude/skills/criador-de-prompts` ou `.claude/skills/criador-de-prompts`
-- **Google Antigravity, Codex, Grok Build, OpenCode, Roo Code e padrão aberto:** `.agents/skills/criador-de-prompts`
-- **Cursor:** `.cursor/skills/criador-de-prompts`
-- **GitHub Copilot e VS Code:** `.github/skills/criador-de-prompts`
-- **Gemini CLI:** `~/.gemini/skills/criador-de-prompts` ou `.gemini/skills/criador-de-prompts`
+- **Claude Code:** `~/.claude/skills/criador-de-prompts-para-ia` ou `.claude/skills/criador-de-prompts-para-ia`
+- **Google Antigravity, Codex, Grok Build, OpenCode, Roo Code e padrão aberto:** `.agents/skills/criador-de-prompts-para-ia`
+- **Cursor:** `.cursor/skills/criador-de-prompts-para-ia`
+- **GitHub Copilot e VS Code:** `.github/skills/criador-de-prompts-para-ia`
+- **Gemini CLI:** `~/.gemini/skills/criador-de-prompts-para-ia` ou `.gemini/skills/criador-de-prompts-para-ia`
 
 Depois de instalar, peça normalmente para criar, consertar ou adaptar um prompt. Você não precisa citar nomes de arquivos nem regras internas: a skill seleciona e carrega só o guia do modelo envolvido.
 

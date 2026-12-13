@@ -7,7 +7,7 @@ Use **Nano Banana** para edição conversacional, fusão de múltiplas referênc
 - **Limites de múltiplas referências:** respeite o teto do Nano Banana de até 5 personagens consistentes (preservando até 5 rostos reais) e até 14 objetos na mesma cena, declarando o papel exato de cada imagem enviada.
 - **Proporções extremas e alta resolução:** configure formatos panorâmicos ou verticais extremos como `4:1`, `1:4`, `8:1` e `1:8`, além de resolução 2K e 4K, sempre em **Parâmetros externos**.
 - **Edição por anotações desenhadas:** aceite setas, círculos ou marcações sobre a imagem enviada para delimitar a região exata da mudança e instrua explicitamente a remoção de todas as marcações na imagem final.
-- **Fundo transparente e saída raster:** peça recorte limpo com transparência real em PNG para produtos, stickers e logos. Como a saída do motor de imagem é raster, quando o usuário pedir SVG vetorial editável, direcione diagramas ou ilustrações em código para `criar-diagramas` ou gere um prompt vetorial para Recraft.
+- **Fundo transparente e saída raster:** peça recorte limpo com transparência real em PNG para produtos, stickers e logos. Como a saída do motor de imagem é raster, quando o usuário pedir SVG vetorial editável, direcione diagramas ou ilustrações em código para `diagramas-visuais-html-svg` ou gere um prompt vetorial para Recraft.
 - **Limitações reais:** evite confiar cegamente em infográficos muito densos com dezenas de números pequenos, rostos minúsculos em multidões e trocas radicais de dia para noite sem reescrever todas as fontes de luz.
 
 ## Exemplo aplicado
