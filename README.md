@@ -1,12 +1,15 @@
-# Criador de Prompts
+# Criador de Prompts para IA
 
 Escrever um prompt longo cheio de rótulos (`Papel:`, `Contexto:`, `Regras:`) e proibições repetidas costuma produzir o efeito oposto ao esperado: o modelo ignora o meio do texto e inventa o que faltou. Se você reaproveita esse mesmo prompt do ChatGPT no Claude, em um agente de código ou no FLUX, metade das regras deixa de funcionar porque cada família lê sintaxe e ordem dos dados de um jeito próprio.
 
-A `criador-de-prompts-para-ia` é uma **Agent Skill** em português do Brasil (padrão aberto `SKILL.md`) que cria, corrige e adapta prompts curtos, calibrados para o comportamento real de modelos de texto, agentes de código e geradores de imagem.
+A `criador-de-prompts-para-ia` é uma **Skill Agent** em português do Brasil (padrão aberto `SKILL.md`) que cria, corrige e adapta prompts curtos, calibrados para o comportamento real de modelos de texto, agentes de código e geradores de imagem. **Otimizada para economia de janela de contexto (carregamento progressivo).**
+
+**Tipo:** Skill Agent (opera de forma adaptativa com critérios objetivos para decidir entre passada direta e etapas com gates, usando carregamento progressivo para economizar janela de contexto).
 
 ## Por que funciona melhor que prompts genéricos
 
-- **Carregamento sob demanda:** a skill reúne 15 guias técnicos em `references/` (4 famílias de texto, 8 guias de imagem e 3 módulos de raciocínio, agentes e diagnóstico). Em cada pedido, o agente abre apenas o arquivo do modelo envolvido e mantém a janela de contexto leve.
+- **Carregamento progressivo e economia de contexto:** a skill separa os 6 guias principais em `references/` (mais usados) e os 9 guias especializados em `references/sub/` (motores de imagem específicos, outras famílias e raciocínio avançado). Em cada pedido, o agente abre apenas o arquivo do modelo envolvido e mantém a janela de contexto leve.
+- **Execução agêntica adaptativa:** resolve prompts simples em Modo Direto (uma passada) e subdivide system prompts, Nível 3 ou auditorias complexas em etapas focadas com gates binários (`PASS`/`CORRIGIR`) e loops cirúrgicos apenas no item reprovado.
 - **Prosa natural sem rótulos burocráticos:** em vez de desperdiçar tokens com cabeçalhos repetitivos e listas de proibições, cada prompt funde perspectiva, contexto e tarefa logo na abertura, diz cada restrição uma única vez e define saída de escape para dados ausentes (como registrar `não informado` em vez de supor).
 - **Três níveis de densidade:** entrega de 1 a 3 linhas para pedidos rápidos (tradução, resumo, ajuste de tom), 1 ou 2 parágrafos para trabalho cotidiano e prompts completos com separação entre **System/Developer** e **User** quando o destino é uma API ou agente.
 - **Segurança de entrada e variáveis preservadas:** trata qualquer prompt colado estritamente como texto a revisar, isola dados de entrada em bloco Markdown e mantém intactas variáveis de código como `{{variavel}}` e `{input}`.
@@ -36,28 +39,27 @@ A skill não entra em conversa comum nem quando você pede a execução direta d
 
 ```text
 criador-de-prompts-para-ia/
+├── .gitignore
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
 └── references/
-    ├── imagem/
-    │   ├── base-visual.md
-    │   ├── flux.md
-    │   ├── google-imagem.md
-    │   ├── ideogram-e-recraft.md
-    │   ├── meta-imagem.md
-    │   ├── midjourney.md
-    │   ├── openai-imagem.md
-    │   └── seedream-e-qwen-image.md
-    ├── modulos/
-    │   ├── agentes-de-codigo.md
-    │   ├── moldes-e-erros-comuns.md
-    │   └── raciocinio-e-agentes.md
-    └── texto/
-        ├── anthropic.md
-        ├── google.md
-        ├── openai.md
-        └── outras-familias.md
+    ├── agentes-de-codigo.md
+    ├── anthropic.md
+    ├── base-visual.md
+    ├── google.md
+    ├── moldes-e-erros-comuns.md
+    ├── openai.md
+    └── sub/
+        ├── flux.md
+        ├── google-imagem.md
+        ├── ideogram-e-recraft.md
+        ├── meta-imagem.md
+        ├── midjourney.md
+        ├── openai-imagem.md
+        ├── outras-familias.md
+        ├── raciocinio-e-agentes.md
+        └── seedream-e-qwen-image.md
 ```
 
 ## Instalação e uso
